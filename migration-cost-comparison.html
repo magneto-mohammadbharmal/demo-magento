@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Hosting & Platform Cost Comparison</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #1a2332;
+      --primary-light: #2c3e56;
+      --accent: #2563eb;
+      --accent-light: #3b82f6;
+      --accent-glow: rgba(37, 99, 235, 0.08);
+      --success: #059669;
+      --success-light: #d1fae5;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .document {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* ── Cover Header ── */
+    .cover {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--accent) 100%);
+      border-radius: var(--radius);
+      padding: 56px 48px;
+      color: var(--white);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 24px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover .subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      opacity: 0.85;
+      line-height: 1.6;
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta {
+      margin-top: 32px;
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      opacity: 0.7;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── Page Divider ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 48px 0 32px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gray-200);
+    }
+    .page-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ── Section Headings ── */
+    .section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+    .section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+    }
+    .section h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin: 20px 0 10px;
+    }
+    .section p {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 12px;
+    }
+
+    /* ── Highlight Cards ── */
+    .highlight-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .highlight-card {
+      background: var(--gray-50);
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid var(--gray-200);
+      transition: box-shadow 0.2s;
+    }
+    .highlight-card:hover { box-shadow: var(--shadow-md); }
+    .highlight-card .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .highlight-card .value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-800);
+      line-height: 1.5;
+    }
+
+    /* ── Savings Banner ── */
+    .savings-banner {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-radius: var(--radius);
+      padding: 32px 40px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+    }
+    .savings-banner .left h3 {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+      color: var(--white);
+    }
+    .savings-banner .left p {
+      font-size: 13px;
+      opacity: 0.8;
+      color: var(--white);
+    }
+    .savings-banner .amount {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .savings-banner .percent {
+      font-size: 18px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 6px 14px;
+      margin-left: 16px;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 16px 0;
+      font-size: 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+    thead th {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 14px 20px;
+      text-align: left;
+    }
+    thead th:last-child { text-align: right; }
+    tbody td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-700);
+    }
+    tbody td:last-child { text-align: right; font-weight: 600; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--gray-50); }
+    tbody tr:hover { background: var(--accent-glow); }
+    .table-total td {
+      background: var(--gray-100) !important;
+      font-weight: 700 !important;
+      color: var(--primary) !important;
+      border-top: 2px solid var(--gray-300);
+    }
+    .cost-current { color: var(--danger) !important; }
+    .cost-proposed { color: var(--success) !important; }
+    .cost-neutral { color: var(--gray-700) !important; }
+
+    /* ── ROI Table ── */
+    .roi-table thead th { background: var(--accent); }
+    .savings-row td {
+      background: var(--success-light) !important;
+      color: var(--success) !important;
+      font-weight: 700 !important;
+    }
+
+    /* ── Timeline ── */
+    .timeline-table thead th { background: var(--primary-light); }
+    .phase-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .phase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .phase-dot.rsg { background: #2563eb; }
+    .phase-dot.sky { background: #7c3aed; }
+    .phase-dot.lounge { background: #059669; }
+    .phase-dot.inflight { background: #d97706; }
+    .cell-setup { background: #dbeafe !important; color: #1e40af !important; font-weight: 500; }
+    .cell-work { background: #ede9fe !important; color: #5b21b6 !important; font-weight: 500; }
+    .cell-qa { background: #fef3c7 !important; color: #92400e !important; font-weight: 500; }
+    .cell-live { background: #d1fae5 !important; color: #065f46 !important; font-weight: 600; }
+
+    /* ── DR Architecture ── */
+    .dr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .dr-node {
+      border-radius: 10px;
+      padding: 24px;
+      border: 1px solid var(--gray-200);
+    }
+    .dr-node.primary {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #93c5fd;
+    }
+    .dr-node.secondary {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border-color: #c4b5fd;
+    }
+    .dr-node .node-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .dr-node.primary .node-badge { background: #2563eb; color: white; }
+    .dr-node.secondary .node-badge { background: #7c3aed; color: white; }
+    .dr-node h4 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .dr-node p { font-size: 13px; color: var(--gray-600); margin: 0; }
+
+    .backup-note {
+      background: var(--gray-50);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+    .backup-note strong { color: var(--primary); }
+
+    /* ── Benefits List ── */
+    .benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+    .benefits-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 15px;
+      color: var(--gray-700);
+    }
+    .benefits-list li:last-child { border-bottom: none; }
+    .benefit-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+    .benefit-icon.blue { background: #dbeafe; }
+    .benefit-icon.green { background: #d1fae5; }
+    .benefit-icon.purple { background: #ede9fe; }
+    .benefit-text strong { color: var(--primary); }
+
+    /* ── Recommendation Box ── */
+    .recommendation {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: var(--radius);
+      padding: 40px;
+      color: var(--white);
+      margin: 24px 0;
+    }
+    .recommendation h2 {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .recommendation p {
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .decision-list {
+      list-style: none;
+      padding: 0;
+    }
+    .decision-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 15px;
+      color: rgba(255,255,255,0.9);
+    }
+    .decision-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 6px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      text-align: center;
+      padding: 32px 0 16px;
+      font-size: 12px;
+      color: var(--gray-500);
+      border-top: 1px solid var(--gray-200);
+      margin-top: 40px;
+    }
+    .doc-footer strong { color: var(--gray-700); }
+
+    /* ── ROI Callout ── */
+    .roi-callout {
+      background: var(--warning-light);
+      border: 1px solid #fbbf24;
+      border-radius: 10px;
+      padding: 16px 24px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #92400e;
+    }
+    .roi-callout .icon { font-size: 20px; }
+
+    /* ── Print Styles ── */
+    @media print {
+      body { background: white; }
+      .document { padding: 0; max-width: 100%; }
+      .section { box-shadow: none; border: 1px solid #e5e7eb; break-inside: avoid; }
+      .cover { break-after: avoid; }
+      .savings-banner, .recommendation { break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .cover { padding: 32px 24px; }
+      .cover h1 { font-size: 24px; }
+      .highlight-row { grid-template-columns: 1fr; }
+      .dr-grid { grid-template-columns: 1fr; }
+      .savings-banner { flex-direction: column; text-align: center; gap: 16px; }
+      .cover-meta { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="document">
+
+    <!-- ═══════════════ COVER ═══════════════ -->
+    <header class="cover">
+      <div class="cover-badge">Confidential &mdash; Executive Briefing</div>
+      <h1>Executive Hosting &amp; Platform<br>Cost Comparison</h1>
+      <p class="subtitle">
+        Adobe Commerce Cloud to Magento Open Source (Community) Migration &mdash;
+        Transition four core web properties to a self-hosted environment on
+        Google Cloud Platform (GCP) for significant cost optimization and architectural sovereignty.
+      </p>
+      <div class="cover-meta">
+        <span>&#128197; Prepared: March 2026</span>
+        <span>&#128196; Version 1.0</span>
+        <span>&#127760; Scope: 4 Business Units</span>
+      </div>
+    </header>
+
+    <!-- ═══════════════ PAGE 1 ═══════════════ -->
+    <div class="page-header">
+      <div class="page-number">1</div>
+      <div class="page-title">Financial Impact &amp; Strategic Transition</div>
+    </div>
+
+    <!-- 1. Executive Summary -->
+    <div class="section">
+      <h2><span class="section-number">1</span> Executive Summary</h2>
+      <p>
+        The current infrastructure relies on Adobe Commerce Cloud at a high, flat recurring cost.
+        This proposal outlines the migration of <strong>RSG</strong>, <strong>SkySales</strong>,
+        <strong>Airport Lounge</strong>, and <strong>Inflight</strong> to Magento Community Edition
+        on Google Cloud Platform (GCP).
+      </p>
+      <p>
+        By moving to the Community version, we eliminate high licensing overhead while maintaining
+        <strong>100% of the core e-commerce functionality</strong> required for our operations.
+      </p>
+
+      <h3>Key Strategic Shifts</h3>
+      <div class="highlight-row">
+        <div class="highlight-card">
+          <div class="label">From Proprietary to Open Source</div>
+          <div class="value">Moving to Magento Community Edition to remove license dependency.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="label">From Fixed to Scalable</div>
+          <div class="value">Shifting from a flat $231k fee to a &ldquo;pay-for-what-you-use&rdquo; GCP model.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="label">Parallel Execution</div>
+          <div class="value">Migrating all four business units simultaneously to meet a 2-month deadline.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Annual Cost Comparison -->
+    <div class="section">
+      <h2><span class="section-number">2</span> Annual Cost Comparison <span style="font-weight:400;font-size:13px;color:var(--gray-500);margin-left:8px;">(Total for 4 Sites)</span></h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th style="text-align:center;">Adobe Commerce Cloud (Current)</th>
+            <th>Magento Community on GCP (Proposed)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Platform License &amp; Infrastructure</td>
+            <td style="text-align:center;" class="cost-current">$231,000</td>
+            <td class="cost-proposed">$2,400 <span style="font-weight:400;color:var(--gray-500);font-size:12px;">(GCP Hosting)</span></td>
+          </tr>
+          <tr>
+            <td>Managed Support &amp; DevOps</td>
+            <td style="text-align:center;color:var(--gray-500);font-style:italic;">Included in Flat Fee</td>
+            <td class="cost-proposed">$3,600</td>
+          </tr>
+          <tr class="table-total">
+            <td>Total Recurring Annual Cost</td>
+            <td style="text-align:center;" class="cost-current">$231,000 USD</td>
+            <td class="cost-proposed">$6,000 USD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Savings Banner -->
+      <div class="savings-banner">
+        <div class="left">
+          <h3>Annual Savings</h3>
+          <p>Recurring cost reduction across all 4 properties</p>
+        </div>
+        <div style="display:flex;align-items:center;">
+          <span class="amount">$225,000</span>
+          <span class="percent">&darr; 97%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. One-Time Migration Investment -->
+    <div class="section">
+      <h2><span class="section-number">3</span> One-Time Migration Investment</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Estimated Cost (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Parallel Migration (4 Websites)</td>
+            <td>$75,000</td>
+          </tr>
+          <tr>
+            <td>GCP Infra Setup &amp; CI/CD DevOps</td>
+            <td>$8,000</td>
+          </tr>
+          <tr class="table-total">
+            <td>Total One-Time Investment</td>
+            <td>$83,000 USD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. Financial ROI -->
+    <div class="section">
+      <h2><span class="section-number">4</span> Financial ROI</h2>
+
+      <table class="roi-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th style="text-align:center;">Year 1 (Migration Year)</th>
+            <th>Year 2 (Steady State)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Current Cost (Adobe)</td>
+            <td style="text-align:center;" class="cost-current">$231,000</td>
+            <td class="cost-current">$231,000</td>
+          </tr>
+          <tr>
+            <td>Proposed Cost (GCP)</td>
+            <td style="text-align:center;" class="cost-proposed">$89,000</td>
+            <td class="cost-proposed">$6,000</td>
+          </tr>
+          <tr class="savings-row">
+            <td>Net Savings</td>
+            <td style="text-align:center;">$142,000</td>
+            <td>$225,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="roi-callout">
+        <span class="icon">&#9201;</span>
+        <span>ROI Timeline: The entire migration cost ($83k) is recovered in under 5 months through OPEX savings.</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PAGE 2 ═══════════════ -->
+    <div class="page-header">
+      <div class="page-number">2</div>
+      <div class="page-title">Parallel Implementation &amp; DR Strategy</div>
+    </div>
+
+    <!-- 5. Migration Timeline -->
+    <div class="section">
+      <h2><span class="section-number">5</span> Accelerated 2-Month Migration Timeline</h2>
+      <p>
+        To ensure business agility, we will execute a <strong>parallel development track</strong>
+        for all four entities.
+      </p>
+
+      <table class="timeline-table">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th style="text-align:center;">Week 1&ndash;2</th>
+            <th style="text-align:center;">Week 3&ndash;4</th>
+            <th style="text-align:center;">Week 5&ndash;6</th>
+            <th style="text-align:center;">Week 7&ndash;8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="phase-label"><span class="phase-dot rsg"></span> 1. RSG</span></td>
+            <td class="cell-setup" style="text-align:center;">Infra Setup</td>
+            <td class="cell-work" style="text-align:center;">Data Migration</td>
+            <td class="cell-qa" style="text-align:center;">QA / UAT</td>
+            <td class="cell-live" style="text-align:center;">Go-Live</td>
+          </tr>
+          <tr>
+            <td><span class="phase-label"><span class="phase-dot sky"></span> 2. SkySales</span></td>
+            <td class="cell-setup" style="text-align:center;">Code Audit</td>
+            <td class="cell-work" style="text-align:center;">Integration</td>
+            <td class="cell-qa" style="text-align:center;">QA / UAT</td>
+            <td class="cell-live" style="text-align:center;">Go-Live</td>
+          </tr>
+          <tr>
+            <td><span class="phase-label"><span class="phase-dot lounge"></span> 3. Airport Lounge</span></td>
+            <td class="cell-setup" style="text-align:center;">Theme Porting</td>
+            <td class="cell-work" style="text-align:center;">Data Sync</td>
+            <td class="cell-qa" style="text-align:center;">QA / UAT</td>
+            <td class="cell-live" style="text-align:center;">Go-Live</td>
+          </tr>
+          <tr>
+            <td><span class="phase-label"><span class="phase-dot inflight"></span> 4. Inflight</span></td>
+            <td class="cell-setup" style="text-align:center;">API Mapping</td>
+            <td class="cell-work" style="text-align:center;">Environment Opt.</td>
+            <td class="cell-qa" style="text-align:center;">QA / UAT</td>
+            <td class="cell-live" style="text-align:center;">Go-Live</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 6. DR Strategy -->
+    <div class="section">
+      <h2><span class="section-number">6</span> Reliability &amp; Disaster Recovery (DR)</h2>
+      <p>
+        The new architecture utilizes Google Cloud's global backbone to provide resilience that
+        exceeds the current &ldquo;black box&rdquo; setup.
+      </p>
+
+      <div class="dr-grid">
+        <div class="dr-node primary">
+          <div class="node-badge">Primary</div>
+          <h4>GCP KSA (Dammam)</h4>
+          <p>Ensures data residency compliance and local speed.</p>
+        </div>
+        <div class="dr-node secondary">
+          <div class="node-badge">Secondary</div>
+          <h4>GCP EU (Frankfurt)</h4>
+          <p>Provides a failover site in case of regional disruption.</p>
+        </div>
+      </div>
+
+      <div class="backup-note">
+        <strong>Backup Protocol:</strong> Automated daily snapshots and real-time database
+        replication between KSA and EU regions.
+      </div>
+    </div>
+
+    <!-- 7. Why Magento Community on GCP -->
+    <div class="section">
+      <h2><span class="section-number">7</span> Why Magento Community on GCP?</h2>
+
+      <ul class="benefits-list">
+        <li>
+          <div class="benefit-icon green">&#128176;</div>
+          <div class="benefit-text">
+            <strong>Zero License Fees</strong><br>
+            Magento Community provides the same high-performance engine as Adobe Cloud
+            without the $200k+ annual tax.
+          </div>
+        </li>
+        <li>
+          <div class="benefit-icon blue">&#127758;</div>
+          <div class="benefit-text">
+            <strong>Regional Compliance</strong><br>
+            Host data physically in KSA to meet local regulatory requirements.
+          </div>
+        </li>
+        <li>
+          <div class="benefit-icon purple">&#128273;</div>
+          <div class="benefit-text">
+            <strong>Total Control</strong><br>
+            We own the code, the data, and the server configuration.
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 8. Executive Recommendation -->
+    <div class="recommendation">
+      <h2><span class="section-number" style="background:rgba(255,255,255,0.15);color:white;">8</span> Executive Recommendation</h2>
+      <p>
+        The move to Magento Community on GCP represents a <strong>97% reduction in recurring costs</strong>
+        while providing the flexibility to scale infrastructure up or down based on seasonal traffic
+        (e.g., peak SkySales periods).
+      </p>
+
+      <ul class="decision-list">
+        <li>
+          <span class="decision-check">&#10003;</span>
+          <span>Eliminate the flat <strong>$231,000 annual</strong> Adobe fee.</span>
+        </li>
+        <li>
+          <span class="decision-check">&#10003;</span>
+          <span>Execute parallel migration of all <strong>4 sites in 60 days</strong>.</span>
+        </li>
+        <li>
+          <span class="decision-check">&#10003;</span>
+          <span>Establish a <strong>high-resilience KSA-based</strong> hosting environment.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <footer class="doc-footer">
+      <strong>Confidential</strong> &mdash; This document is intended for executive review only.<br>
+      Prepared for internal strategic planning purposes.
+    </footer>
+
+  </div>
+</body>
+</html>
